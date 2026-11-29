@@ -24,7 +24,7 @@ jobs:
         # Minimum declared in pubspec.yaml (flutter >=3.47.0) and latest stable.
         flutter: ['3.47.0', 'stable']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:

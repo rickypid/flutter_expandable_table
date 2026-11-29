@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:flutter_expandable_table/flutter_expandable_table.dart';
@@ -93,8 +93,9 @@ class ExpandableTableRow extends ChangeNotifier {
     this.hideWhenExpanded = false,
     bool childrenExpanded = false,
     this.disableDefaultOnTapExpansion = false,
-  }) : assert((cells != null || legend != null) &&
-            (cells == null || legend == null)) {
+  }) : assert(
+         (cells != null || legend != null) && (cells == null || legend == null),
+       ) {
     _childrenExpanded = childrenExpanded;
     _children = children;
     _addChildrenListener();

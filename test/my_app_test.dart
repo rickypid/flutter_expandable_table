@@ -1,6 +1,7 @@
 // Flutter imports:
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:flutter_expandable_table/flutter_expandable_table.dart';
@@ -19,11 +20,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'ExpandableTable Example',
-        theme: ThemeData(primarySwatch: Colors.grey),
-        home: const MyHomePage(),
-        scrollBehavior: AppCustomScrollBehavior(),
-      );
+    title: 'ExpandableTable Example',
+    theme: ThemeData(primarySwatch: Colors.grey),
+    home: const MyHomePage(),
+    scrollBehavior: AppCustomScrollBehavior(),
+  );
 }
 
 class MyHomePage extends StatefulWidget {
@@ -36,17 +37,14 @@ class MyHomePage extends StatefulWidget {
 class DefaultCellCard extends StatelessWidget {
   final Widget child;
 
-  const DefaultCellCard({
-    super.key,
-    required this.child,
-  });
+  const DefaultCellCard({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) => Container(
-        color: primaryColor,
-        margin: const EdgeInsets.all(1),
-        child: child,
-      );
+    color: primaryColor,
+    margin: const EdgeInsets.all(1),
+    child: child,
+  );
 }
 
 class _MyHomePageState extends State<MyHomePage> {
@@ -55,49 +53,42 @@ class _MyHomePageState extends State<MyHomePage> {
         child: builder != null
             ? null
             : DefaultCellCard(
-                child: Center(
-                  child: Text(
-                    content,
-                    style: textStyle,
-                  ),
-                ),
+                child: Center(child: Text(content, style: textStyle)),
               ),
         builder: builder,
       );
 
   ExpandableTableCell _buildFirstRowCell() => ExpandableTableCell(
-        builder: (context, details) => DefaultCellCard(
-          child: Padding(
-            padding: const EdgeInsets.only(left: 16.0),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 24 * details.row!.address.length.toDouble(),
-                  child: details.row?.children != null
-                      ? Align(
-                          alignment: Alignment.centerRight,
-                          child: AnimatedRotation(
-                            duration: const Duration(milliseconds: 500),
-                            turns: details.row?.childrenExpanded == true
-                                ? 0.25
-                                : 0,
-                            child: const Icon(
-                              Icons.keyboard_arrow_right,
-                              color: Colors.white,
-                            ),
-                          ),
-                        )
-                      : null,
-                ),
-                Text(
-                  '${details.row!.address.length > 1 ? details.row!.address.skip(1).map((e) => '&Sub ').join() : ''}&Row ${details.row!.address.last}',
-                  style: textStyle,
-                ),
-              ],
+    builder: (context, details) => DefaultCellCard(
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16.0),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 24 * details.row!.address.length.toDouble(),
+              child: details.row?.children != null
+                  ? Align(
+                      alignment: Alignment.centerRight,
+                      child: AnimatedRotation(
+                        duration: const Duration(milliseconds: 500),
+                        turns: details.row?.childrenExpanded == true ? 0.25 : 0,
+                        child: const Icon(
+                          Icons.keyboard_arrow_right,
+                          color: Colors.white,
+                        ),
+                      ),
+                    )
+                  : null,
             ),
-          ),
+            Text(
+              '${details.row!.address.length > 1 ? details.row!.address.skip(1).map((e) => '&Sub ').join() : ''}&Row ${details.row!.address.last}',
+              style: textStyle,
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   ExpandableTable _buildSimpleTable() {
     const int columnsCount = 20;
@@ -158,10 +149,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   alignment: FractionalOffset.centerLeft,
                   child: Padding(
                     padding: EdgeInsets.only(left: 24.0),
-                    child: Text(
-                      'This is row legend',
-                      style: textStyle,
-                    ),
+                    child: Text('This is row legend', style: textStyle),
                   ),
                 ),
               )
@@ -174,18 +162,18 @@ class _MyHomePageState extends State<MyHomePage> {
     //Creation header
     final List<ExpandableTableHeader> subHeader = List.generate(
       subColumnsCount,
-      (index) => ExpandableTableHeader(
-        cell: _buildCell('&Sub Column $index'),
-      ),
+      (index) => ExpandableTableHeader(cell: _buildCell('&Sub Column $index')),
     );
 
     //Creation header
     final List<ExpandableTableHeader> headers = List.generate(
       columnsCount,
       (index) => ExpandableTableHeader(
-          cell: _buildCell(
-              '${index == 1 ? '&Expandable\nColumn' : '&Column'} $index'),
-          children: index == 1 ? subHeader : null),
+        cell: _buildCell(
+          '${index == 1 ? '&Expandable\nColumn' : '&Column'} $index',
+        ),
+        children: index == 1 ? subHeader : null,
+      ),
     );
 
     return ExpandableTable(
@@ -201,38 +189,39 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-          title: const Text(
-              '   Simple Table                    |                    Expandable Table'),
-          centerTitle: true,
-        ),
-        body: Container(
-          color: accentColor,
-          child: Row(
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: _buildSimpleTable(),
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: _buildExpandableTable(),
-                ),
-              ),
-            ],
+    appBar: AppBar(
+      title: const Text(
+        '   Simple Table                    |                    Expandable Table',
+      ),
+      centerTitle: true,
+    ),
+    body: Container(
+      color: accentColor,
+      child: Row(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: _buildSimpleTable(),
+            ),
           ),
-        ),
-      );
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: _buildExpandableTable(),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class AppCustomScrollBehavior extends MaterialScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+  };
 }

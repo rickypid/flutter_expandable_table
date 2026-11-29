@@ -2,8 +2,8 @@
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 /// [AnimatedExtents] tracks the animated extent (width or height) of a set of
 /// table items (columns or rows) driven by a single shared [controller].
@@ -23,10 +23,7 @@ class AnimatedExtents<T extends Object> {
   final Map<T, double> _end = Map<T, double>.identity();
 
   /// [AnimatedExtents] constructor.
-  AnimatedExtents({
-    required this.controller,
-    required this.curve,
-  });
+  AnimatedExtents({required this.controller, required this.curve});
 
   /// [of] returns the current (animated) extent of [item].
   double of(T item) {
@@ -37,7 +34,9 @@ class AnimatedExtents<T extends Object> {
     }
     // Overshooting curves (e.g. elasticOut) must not produce negative sizes.
     return math.max(
-        0, lerpDouble(begin, end, curve.transform(controller.value))!);
+      0,
+      lerpDouble(begin, end, curve.transform(controller.value))!,
+    );
   }
 
   /// [isDisplayed] returns true if [item] currently takes up space, or is
@@ -50,7 +49,8 @@ class AnimatedExtents<T extends Object> {
   /// transition starts from the current animated values. Items that were not
   /// tracked before (e.g. after replacing the rows) appear without animation.
   void update(Map<T, double> targets, {required Duration duration}) {
-    final bool changed = targets.length != _end.length ||
+    final bool changed =
+        targets.length != _end.length ||
         targets.entries.any((e) => _end[e.key] != e.value);
     if (!changed) {
       return;
@@ -58,8 +58,9 @@ class AnimatedExtents<T extends Object> {
     final Map<T, double> begin = Map<T, double>.identity();
     bool animate = false;
     for (final MapEntry<T, double> entry in targets.entries) {
-      final double from =
-          _end.containsKey(entry.key) ? of(entry.key) : entry.value;
+      final double from = _end.containsKey(entry.key)
+          ? of(entry.key)
+          : entry.value;
       begin[entry.key] = from;
       animate = animate || from != entry.value;
     }

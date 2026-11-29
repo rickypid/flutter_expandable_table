@@ -1,5 +1,5 @@
 /// A Flutter widget for create an expandable table with header and first column fixed.
-library flutter_expandable_table;
+library;
 
 export 'src/class/row.dart';
 export 'src/class/header.dart';

@@ -1,8 +1,6 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
 // Package imports:
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'my_app_test.dart';
@@ -39,7 +37,9 @@ void main() {
       expect(find.text('_Row 18').hitTestable(), findsNothing);
       expect(find.text('_Cell 18:0').hitTestable(), findsNothing);
       await tester.dragFrom(
-          tester.getCenter(find.text('_Row 12')), const Offset(0, -500));
+        tester.getCenter(find.text('_Row 12')),
+        const Offset(0, -500),
+      );
       await tester.pump();
       expect(find.text('_Row 18').hitTestable(), findsOneWidget);
       expect(find.text('_Cell 18:0').hitTestable(), findsOneWidget);
@@ -54,7 +54,9 @@ void main() {
       expect(find.text('_Column 7').hitTestable(), findsNothing);
       expect(find.text('_Cell 0:7').hitTestable(), findsNothing);
       await tester.dragFrom(
-          tester.getCenter(find.text('_Column 3')), const Offset(-730, 0));
+        tester.getCenter(find.text('_Column 3')),
+        const Offset(-730, 0),
+      );
       await tester.pump();
       expect(find.text('_Column 0').hitTestable(), findsNothing);
       expect(find.text('_Cell 0:0').hitTestable(), findsNothing);
@@ -69,7 +71,9 @@ void main() {
       expect(find.text('_Row 18').hitTestable(), findsNothing);
       expect(find.text('_Cell 18:0').hitTestable(), findsNothing);
       await tester.dragFrom(
-          tester.getCenter(find.text('_Cell 12:0')), const Offset(0, -500));
+        tester.getCenter(find.text('_Cell 12:0')),
+        const Offset(0, -500),
+      );
       await tester.pump();
       expect(find.text('_Row 18').hitTestable(), findsOneWidget);
       expect(find.text('_Cell 18:0').hitTestable(), findsOneWidget);
@@ -84,7 +88,9 @@ void main() {
       expect(find.text('_Column 7').hitTestable(), findsNothing);
       expect(find.text('_Cell 0:7').hitTestable(), findsNothing);
       await tester.dragFrom(
-          tester.getCenter(find.text('_Cell 0:3')), const Offset(-730, 0));
+        tester.getCenter(find.text('_Cell 0:3')),
+        const Offset(-730, 0),
+      );
       await tester.pump();
       expect(find.text('_Column 0').hitTestable(), findsNothing);
       expect(find.text('_Cell 0:0').hitTestable(), findsNothing);

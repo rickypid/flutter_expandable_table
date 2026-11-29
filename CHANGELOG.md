@@ -1,5 +1,13 @@
 # Flutter Expandable Table
 
+## [2.4.0] - 2026-11-29
+#### [@rickypid](https://github.com/rickypid)
+- Migrated from `package:flutter/material.dart` (deprecated since Flutter 3.47) to `package:material_ui`
+- Raised minimum SDK to Dart 3.13 / Flutter 3.47
+- Updated dependencies (`flutter_scroll_shadow` ^1.3.0, `flutter_lints` ^6.0.0)
+- CI now also runs on the minimum supported Flutter version (3.47.0)
+- Added "Powered by InsideApp" footer to the README
+
 ## [2.3.0] - 2026-10-29
 #### [@riccardocucia](https://github.com/riccardocucia)
 - Improved performance with many rows: collapsed rows and columns are no longer laid out, flattened rows/headers are cached in the controller and cells no longer rebuild on every controller change.

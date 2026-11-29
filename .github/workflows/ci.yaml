@@ -21,10 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Latest stable only: the minimum declared in pubspec.yaml
-        # (sdk >=2.18.0, flutter >=1.17.0) cannot resolve the current
-        # dependencies. Add the minimum here once pubspec.yaml is aligned.
-        flutter: ['stable']
+        # Minimum declared in pubspec.yaml (flutter >=3.47.0) and latest stable.
+        flutter: ['3.47.0', 'stable']
     steps:
       - uses: actions/checkout@v4
 

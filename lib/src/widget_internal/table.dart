@@ -1,5 +1,4 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 // Package imports:
@@ -15,9 +14,7 @@ import 'package:flutter_expandable_table/src/widget_internal/cell.dart';
 /// [InternalTable] it is the widget that builds the table.
 class InternalTable extends StatefulWidget {
   /// [InternalTable] constructor.
-  const InternalTable({
-    super.key,
-  });
+  const InternalTable({super.key});
 
   @override
   InternalTableState createState() => InternalTableState();
@@ -80,23 +77,16 @@ class InternalTableState extends State<InternalTable>
   void _syncExtents(ExpandableTableController data) {
     _columnExtents
       ..curve = data.curve
-      ..update(
-        {
-          for (final header in data.allHeaders)
-            header:
-                header.visible ? header.width ?? data.defaultsColumnWidth : 0,
-        },
-        duration: data.duration,
-      );
+      ..update({
+        for (final header in data.allHeaders)
+          header: header.visible ? header.width ?? data.defaultsColumnWidth : 0,
+      }, duration: data.duration);
     _rowExtents
       ..curve = data.curve
-      ..update(
-        {
-          for (final row in data.allRows)
-            row: row.visible ? row.height ?? data.defaultsRowHeight : 0,
-        },
-        duration: data.duration,
-      );
+      ..update({
+        for (final row in data.allRows)
+          row: row.visible ? row.height ?? data.defaultsRowHeight : 0,
+      }, duration: data.duration);
   }
 
   // Lays [child] out at the full row [height] and clips it to the animated one.
@@ -104,27 +94,26 @@ class InternalTableState extends State<InternalTable>
     required ExpandableTableRow row,
     required double height,
     required Widget child,
-  }) =>
-      AnimatedBuilder(
-        key: ObjectKey(row),
-        animation: _rowExtents.controller,
-        builder: (context, child) {
-          final double extent = _rowExtents.of(row);
-          return SizedBox(
-            height: extent,
-            child: ClipRect(
-              clipBehavior: extent < height ? Clip.hardEdge : Clip.none,
-              child: OverflowBox(
-                alignment: Alignment.topCenter,
-                minHeight: height,
-                maxHeight: height,
-                child: child,
-              ),
-            ),
-          );
-        },
-        child: child,
+  }) => AnimatedBuilder(
+    key: ObjectKey(row),
+    animation: _rowExtents.controller,
+    builder: (context, child) {
+      final double extent = _rowExtents.of(row);
+      return SizedBox(
+        height: extent,
+        child: ClipRect(
+          clipBehavior: extent < height ? Clip.hardEdge : Clip.none,
+          child: OverflowBox(
+            alignment: Alignment.topCenter,
+            minHeight: height,
+            maxHeight: height,
+            child: child,
+          ),
+        ),
       );
+    },
+    child: child,
+  );
 
   // Lays each cell out at its full column width and clips it to the animated
   // one. Only the cheap wrappers are rebuilt on every animation frame, the
@@ -322,7 +311,9 @@ class InternalTableState extends State<InternalTable>
         animation: _columnExtents.controller,
         builder: (context, child) => SizedBox(
           width: columns.fold<double>(
-              0, (sum, index) => sum + _columnExtents.of(headers[index])),
+            0,
+            (sum, index) => sum + _columnExtents.of(headers[index]),
+          ),
           child: child,
         ),
         child: Column(
@@ -355,59 +346,65 @@ class InternalTableState extends State<InternalTable>
   double _computeTableWidth({required ExpandableTableController data}) =>
       data.firstColumnWidth +
       data.headers.fold<double>(
-          0,
-          (sum, e) =>
-              sum +
-              (e.width ?? data.defaultsColumnWidth) +
-              _computeChildrenWidth(
-                  expandableTableHeader: e,
-                  defaultsColumnWidth: data.defaultsColumnWidth));
+        0,
+        (sum, e) =>
+            sum +
+            (e.width ?? data.defaultsColumnWidth) +
+            _computeChildrenWidth(
+              expandableTableHeader: e,
+              defaultsColumnWidth: data.defaultsColumnWidth,
+            ),
+      );
 
   double _computeTableHeight({required ExpandableTableController data}) =>
       data.headerHeight +
       data.rows.fold<double>(
-          0,
-          (sum, e) =>
-              sum +
-              (e.height ?? data.defaultsRowHeight) +
-              _computeChildrenHeight(
-                  expandableTableRow: e,
-                  defaultsRowHeight: data.defaultsRowHeight));
+        0,
+        (sum, e) =>
+            sum +
+            (e.height ?? data.defaultsRowHeight) +
+            _computeChildrenHeight(
+              expandableTableRow: e,
+              defaultsRowHeight: data.defaultsRowHeight,
+            ),
+      );
 
   double _computeChildrenHeight({
     required ExpandableTableRow expandableTableRow,
     required double defaultsRowHeight,
-  }) =>
-      expandableTableRow.childrenExpanded
-          ? expandableTableRow.children!.fold<double>(
-              0,
-              (sum, e) =>
-                  sum +
-                  (e.height ?? defaultsRowHeight) +
-                  _computeChildrenHeight(
-                      expandableTableRow: e,
-                      defaultsRowHeight: defaultsRowHeight))
-          : 0;
+  }) => expandableTableRow.childrenExpanded
+      ? expandableTableRow.children!.fold<double>(
+          0,
+          (sum, e) =>
+              sum +
+              (e.height ?? defaultsRowHeight) +
+              _computeChildrenHeight(
+                expandableTableRow: e,
+                defaultsRowHeight: defaultsRowHeight,
+              ),
+        )
+      : 0;
 
   double _computeChildrenWidth({
     required ExpandableTableHeader expandableTableHeader,
     required double defaultsColumnWidth,
-  }) =>
-      expandableTableHeader.childrenExpanded
-          ? expandableTableHeader.children!.fold<double>(
-              0,
-              (sum, e) =>
-                  sum +
-                  (e.width ?? defaultsColumnWidth) +
-                  _computeChildrenWidth(
-                      expandableTableHeader: e,
-                      defaultsColumnWidth: defaultsColumnWidth))
-          : 0;
+  }) => expandableTableHeader.childrenExpanded
+      ? expandableTableHeader.children!.fold<double>(
+          0,
+          (sum, e) =>
+              sum +
+              (e.width ?? defaultsColumnWidth) +
+              _computeChildrenWidth(
+                expandableTableHeader: e,
+                defaultsColumnWidth: defaultsColumnWidth,
+              ),
+        )
+      : 0;
 
   @override
   Widget build(BuildContext context) {
-    final ExpandableTableController data =
-        context.watch<ExpandableTableController>();
+    final ExpandableTableController data = context
+        .watch<ExpandableTableController>();
     _syncExtents(data);
     final List<ExpandableTableHeader> headers = data.allHeaders;
     // Only rows/columns that take up space (or are animating out) are laid
@@ -417,8 +414,9 @@ class InternalTableState extends State<InternalTable>
       for (int i = 0; i < headers.length; i++)
         if (_columnExtents.isDisplayed(headers[i])) i,
     ];
-    final List<ExpandableTableRow> rows =
-        data.allRows.where(_rowExtents.isDisplayed).toList(growable: false);
+    final List<ExpandableTableRow> rows = data.allRows
+        .where(_rowExtents.isDisplayed)
+        .toList(growable: false);
     final Map<ExpandableTableRow, int> rowIndexes =
         Map<ExpandableTableRow, int>.identity();
     for (int i = 0; i < rows.length; i++) {

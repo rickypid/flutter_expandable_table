@@ -1,5 +1,5 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
+// Package imports:
+import 'package:material_ui/material_ui.dart';
 
 // Project imports:
 import 'package:flutter_expandable_table/flutter_expandable_table.dart';
@@ -39,19 +39,19 @@ class ExpandableTableCellWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: builder(
-            context,
-            CellDetails(
-              headerParent: header?.parent,
-              rowParent: row?.parent,
-              header: header,
-              row: row,
-            ),
-          ),
+    onTap: onTap,
+    child: SizedBox(
+      width: width,
+      height: height,
+      child: builder(
+        context,
+        CellDetails(
+          headerParent: header?.parent,
+          rowParent: row?.parent,
+          header: header,
+          row: row,
         ),
-      );
+      ),
+    ),
+  );
 }

@@ -74,3 +74,6 @@ build/
 !**/ios/**/default.pbxuser
 !**/ios/**/default.perspectivev3
 /.claude/settings.local.json
+
+# Lockfiles are not committed for library packages
+pubspec.lock

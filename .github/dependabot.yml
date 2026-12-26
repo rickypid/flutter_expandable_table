@@ -10,11 +10,13 @@ updates:
 
   - package-ecosystem: pub
     directory: /
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
 
   - package-ecosystem: pub
     directory: /example
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     groups:

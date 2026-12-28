@@ -3,6 +3,8 @@ description: A Flutter widget for create an expandable table with header and fir
 version: 2.4.0
 repository: https://github.com/rickypid/flutter_expandable_table
 issue_tracker: https://github.com/rickypid/flutter_expandable_table/issues
+funding:
+  - https://ko-fi.com/insideappsrl
 
 environment:
   sdk: ^3.13.0
